@@ -13,13 +13,25 @@ class User:
         self.login_attempts += 1
     def reset_login_attempts(self):
         self.login_attempts = 0
-
-"""muayad = User('Muayad', 'Elamin', 1.88, 36)
+class Privileges:
+    def __init__(self, privileges = ['can add post', 'can delete post', 'can ban user']):
+        self.privileges = privileges
+    def show_privileges(self):
+        print(f'The administrator’s set of privileges: {self.privileges}')
+class Admin(User):
+    def __init__(self, first_name, last_name, tall_cm, age):
+        super().__init__(first_name, last_name, tall_cm, age)
+        self.privileges = Privileges()
+admin_muayad = Admin('Muayad', 'Elamin', 1.88, 36)  
+admin_muayad.privileges.show_privileges()
+"""admin = Admin('Muayad', 'Elamin', 1.88, 36)
+admin.show_privileges()
+muayad = User('Muayad', 'Elamin', 1.88, 36)
 muayad.describe_user()
 muayad.greet_user()
 mardhiah = User('Mardhiah','Ibrahim', 1.66, 36)
 mardhiah.describe_user()
-mardhiah.greet_user()"""
+mardhiah.greet_user()
 marwan = User('Marwan', 'Elamin', 60, 0.6)
 marwan.increment_login_attempts()
 marwan.increment_login_attempts()
@@ -27,7 +39,7 @@ marwan.increment_login_attempts()
 marwan.increment_login_attempts()
 print(f'login_attempts: {marwan.login_attempts}')
 marwan.reset_login_attempts()
-print(f'login_attempts: {marwan.login_attempts}')
+print(f'login_attempts: {marwan.login_attempts}')"""
 
 
     
